@@ -188,6 +188,7 @@ async function getblogbyid(req, res) {
 
 async function updateblog(req, res) {
   try {
+    // console.log("1");
     const createdby = req.user;
     const { id } = req.params;
     const { title, description } = req.body;
@@ -263,7 +264,9 @@ async function updateblog(req, res) {
     const updatedblog = await Blog.save();
     // console.log(JSON.stringify(updatedblog.content.blocks, null, 2));
     if (draft) {
-      return res.status(200).json({ message: "Blog updated succcesfully", updatedblog });
+      return res
+        .status(200)
+        .json({ message: "Blog updated succcesfully", updatedblog });
     }
 
     return res.status(200).json({

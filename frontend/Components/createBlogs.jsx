@@ -26,9 +26,9 @@ function Blogdatas() {
 
   useEffect(() => {
     if (!token) {
-      return navigate("/signin");
+      navigate("/signin", { replace: true });
     }
-  }, []);
+  }, [token, navigate]);
 
   const [blogdata, setblogdata] = useState({
     title: "",
@@ -95,8 +95,8 @@ function Blogdatas() {
     setisloading(true);
     let formdata = new FormData();
     // console.log(blogdata.content.blocks);
-    const editorcontent = await editorjsref.current.save();
 
+    const editorcontent = await editorjsref.current.save();
     formdata.append("title", blogdata.title);
     formdata.append("description", blogdata.description);
     formdata.append("image", blogdata.image);
@@ -123,13 +123,9 @@ function Blogdatas() {
       }
     });
     formdata.append("existingimage", JSON.stringify(existingimage));
-    for (let data of formdata.entries()) {
-      // console.log(data);
-    }
-    //console.log(existingimage);
     try {
       let res = await axios.put(
-        `${import.meta.env.VITE_BACKEND_URL}/Blogs` + id,
+        `${import.meta.env.VITE_BACKEND_URL}/Blogs/` + id,
         formdata,
         {
           headers: {
@@ -142,9 +138,11 @@ function Blogdatas() {
       toast.success(res.data.message);
       // navigate("/");
     } catch (err) {
+      console.log(err.response);
       toast.error(err.response.data.message);
     } finally {
       setisloading(false);
+      navigate(-1);
     }
   }
 
@@ -262,14 +260,18 @@ function Blogdatas() {
   }, [id]);
 
   useEffect(() => {
+    if (!token) return;
+
     if (editorjsref.current == null) {
       initializeeditorjs();
     }
+
     return () => {
-      editorjsref.current?.destroy();
+      editorjsref.current.destroy();
+
       editorjsref.current = null;
     };
-  }, []);
+  }, [token]);
 
   if (isloading) {
     return (
@@ -278,6 +280,7 @@ function Blogdatas() {
       </div>
     );
   }
+
   return (
     <div className="min-h-screen w-full relative overflow-hidden bg-slate-50 flex justify-center items-center px-4 py-12">
       {/* Background Glow */}

@@ -10,22 +10,29 @@ function Homepage() {
   const [page, setpage] = useState(1);
   const limit = 5;
   const [hasmore, sethasmore] = useState(true);
+  const [loading, setloading] = useState(false);
 
   const { token, id: userid } = useSelector((slice) => slice.user);
   const params = { page: page, limit };
 
   async function fetchdata() {
-    let res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/Blogs`, {
-      params,
-    });
-    setblogs((prev) => [...prev, ...res.data.blogs]);
-    sethasmore(res.data.hasmore);
-    //console.log(res);
+    setloading(true);
+    try {
+      let res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/Blogs`, {
+        params,
+      });
+      setblogs((prev) => [...prev, ...res.data.blogs]);
+      sethasmore(res.data.hasmore);
+      //console.log(res);
+    } catch (error) {
+      toast.error(err.response.data.message);
+    } finally {
+      setloading(false);
+    }
   }
   // console.log(blogs);
 
   async function handlesaveblog(blogid) {
-    console.log(blogid);
     try {
       if (token) {
         let res = await axios.post(
@@ -37,10 +44,10 @@ function Homepage() {
             },
           },
         );
-        console.log(res);
+
         toast.success(res.data.message);
       } else {
-        return toast.error("please sign in to like");
+        return toast.error("please sign in save");
       }
     } catch (err) {
       console.log(err.response);
@@ -52,6 +59,13 @@ function Homepage() {
     fetchdata();
   }, [page]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-zinc-950 flex justify-center items-center">
+        <div className="w-10 h-10 border-4 border-zinc-700 border-t-cyan-400 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
   return (
     <div className="w-full min-h-screen bg-zinc-950  mx-auto flex justify-center ">
       <div className="w-full px-3 md:w-[80%] lg:w-[70%] flex flex-col gap-6 md:gap-10 py-6 md:py-10">
@@ -237,14 +251,13 @@ function Homepage() {
         <div className="flex flex-wrap gap-2 mt-3">
           {[
             "react",
-            "vanshika",
-            "hal",
-            "asthetic",
-            "node js ",
-            "lodu",
-            "diksha",
-            "harshit",
-            "jiyua",
+            "aesthetic",
+            "nature",
+            "nodejs",
+            "lattest",
+            "trending",
+            "Blogs",
+            "2026"
           ].map((tag, index) => {
             return (
               <Link to={`/tag/${tag}`}>

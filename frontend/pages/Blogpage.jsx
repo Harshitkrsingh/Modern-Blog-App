@@ -197,7 +197,7 @@ function Blogpage() {
                 )}
                 <div className="ml-auto">
                   {token && email == blogdata.createdby?.email && (
-                    <Link to={"/edit/" + blogdata.blogid}>
+                    <Link to={"/edit/" + blogdata?.blogid}>
                       <button className="rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-green-400">
                         Edit
                       </button>
@@ -268,7 +268,7 @@ function Blogpage() {
               <div className="my-7 border-t border-zinc-800" />
 
               {/* Like and Comment Actions */}
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-4 sm:gap-9">
                 <button
                   onClick={handlelike}
                   className="flex items-center gap-2 rounded-xl px-3 py-2 transition hover:bg-zinc-800"

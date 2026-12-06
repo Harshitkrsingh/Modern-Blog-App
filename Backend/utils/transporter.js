@@ -3,11 +3,11 @@ const transporter = nodemailer.createTransport({
   //configration of nodemailer
   host: "smtp.gmail.com",
   port: 465,
-  secure: true, 
+  secure: true,
   auth: {
-    user:process.env.EMAIL_USER,
-    pass:process.env.EMAIL_PASS,
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
   },
 });
 
-module.exports=transporter
+module.exports = transporter;

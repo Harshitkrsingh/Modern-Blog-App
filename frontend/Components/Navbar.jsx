@@ -54,7 +54,7 @@ function Navbar() {
             />
           </div>
         </div>
-        <div className="flex gap-2 sm:gap-5 shrink-0 items-center">
+        <div className="flex gap-3 sm:gap-7 px-3 shrink-0 items-center">
           <Link to={"/create-blog"}>
             <div className="flex items-center gap-2 justify-center">
               <i className="fi fi-rr-edit mt-1"></i>
@@ -82,12 +82,12 @@ function Navbar() {
           ) : (
             <div className="flex gap-2 sm:gap-3">
               <Link to={"/signin"}>
-                <button className="border rounded-full cursor-pointer px-2 sm:px-4 text-xs sm:text-sm bg-green-500 py-1.5 whitespace-nowrap">
+                <button className="border rounded-full cursor-pointer px-3 sm:px-4 text-xs sm:text-sm bg-green-600 py-1.5 whitespace-nowrap">
                   Signin
                 </button>
               </Link>
               <Link to={"signup"}>
-                <button className="border rounded-full px-2 sm:px-3 text-xs sm:text-sm cursor-pointer bg-green-500 py-1 whitespace-nowrap">
+                <button className="border rounded-full px-2 sm:px-3 text-xs sm:text-sm cursor-pointer bg-green-600 py-1.5 whitespace-nowrap">
                   Signup
                 </button>
               </Link>
@@ -125,7 +125,7 @@ function Navbar() {
                 </p>
               </Link>
               <Link to={"/Settings"}>
-                <p className="popup">
+                <p className="popup  max-sm:bg-zinc-800/50">
                   <i className="ri-settings-3-line text-lg"></i>
                   Settings
                 </p>
@@ -136,6 +136,7 @@ function Navbar() {
                 onClick={handlelogout}
                 className="flex items-center gap-3 px-3 py-3 rounded-xl
       text-sm text-red-400
+       max-sm:bg-zinc-800/70
       hover:bg-red-400/15
       cursor-pointer transition-all duration-200"
               >

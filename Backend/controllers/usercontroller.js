@@ -22,7 +22,6 @@ if (!getApps().length) {
     credential: cert(serviceAccount),
   });
 }
-
 async function postuser(req, res) {
   const { name, password, email } = req.body;
   try {
@@ -38,7 +37,6 @@ async function postuser(req, res) {
       return res
         .status(400)
         .json({ success: false, message: "Please enter the email" });
-
     const checkforexistingemailuser = await user.findOne({ email });
     if (checkforexistingemailuser) {
       if (checkforexistingemailuser.googleauth) {
@@ -58,7 +56,6 @@ async function postuser(req, res) {
           email: checkforexistingemailuser.email,
           id: checkforexistingemailuser._id,
         });
-
         const sendingemail = await transporter.sendMail({
           from: process.env.EMAIL_USER,
           to: checkforexistingemailuser.email,
@@ -92,52 +89,52 @@ async function postuser(req, res) {
         });
       }
     }
-
     const hashedpass = await bcrypt.hash(password, 10);
     const username = email.split("@")[0] + randomUUID();
-
     const newuser = await user.create({
       name,
       email,
       password: hashedpass,
       username,
+      verify: true,
     });
-
     let verificationtoken = await generatejwt({
       email: newuser.email,
       id: newuser._id,
     });
+    // const sendingemail = await transporter.sendMail({
+    //   from: process.env.EMAIL_USER,
+    //   to: email,
+    //   subject: "Email verification",
+    //   text: "please verify your email",
+    //   html: `
+    //   <div style="font-family: Arial; text-align: center; padding: 25px; background: #f8fafc;">
+    //     <h2 style="color: #2563eb;">✦ BlogSpace</h2>
 
-    const sendingemail = await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: "Email verification",
-      text: "please verify your email",
-      html: `
-  <div style="font-family: Arial; text-align: center; padding: 25px; background: #f8fafc;">
-    <h2 style="color: #2563eb;">✦ BlogSpace</h2>
+    //     <h3>Hey there! 👋</h3>
 
-    <h3>Hey there! 👋</h3>
+    //     <p>Thanks for joining BlogSpace!</p>
+    //     <p>Please verify your email to get started.</p>
 
-    <p>Thanks for joining BlogSpace!</p>
-    <p>Please verify your email to get started.</p>
+    //     <a href="${process.env.FRONTEND_URL}/verify-email/${verificationtoken}"
+    //        style="background: #2563eb; color: white; padding: 12px 25px;
+    //        text-decoration: none; border-radius: 8px; display: inline-block;">
+    //        Verify Email
+    //     </a>
 
-    <a href="${process.env.FRONTEND_URL}/verify-email/${verificationtoken}"
-       style="background: #2563eb; color: white; padding: 12px 25px; 
-       text-decoration: none; border-radius: 8px; display: inline-block;">
-       Verify Email
-    </a>
-
-    <p style="color: gray; font-size: 12px;">
-      If you didn't create this account, ignore this email.
-    </p>
-  </div>
-`,
-    });
-
+    //     <p style="color: gray; font-size: 12px;">
+    //       If you didn't create this account, ignore this email.
+    //     </p>
+    //   </div>
+    // `,
+    // });
+    // return res.status(201).json({
+    //   success: true,
+    //   message: "Please check your email to veirfy your account ",
+    // });
     return res.status(201).json({
       success: true,
-      message: "Please check your email to veirfy your account ",
+      message: "Account created succesfully",
     });
   } catch (err) {
     return res.status(500).json({
@@ -147,7 +144,6 @@ async function postuser(req, res) {
     });
   }
 }
-
 async function verifyuseremail(req, res) {
   try {
     const { verificationtoken } = req.params;
@@ -450,6 +446,7 @@ async function updateuserbyid(req, res) {
     const { name, bio, username } = req.body;
     const profilepic = req.file;
     const userr = await user.findById(id);
+    // console.log(bio);
 
     if (userr.username != username) {
       const finduser = await user.findOne({ username });
@@ -483,12 +480,13 @@ async function updateuserbyid(req, res) {
 
     userr.name = name && name !== "undefined" ? name : userr.name;
 
-    userr.bio = bio && bio !== "undefined" ? bio : userr.bio;
+    userr.bio = bio !== undefined ? bio : userr.bio;
 
     userr.username =
       username && username !== "undefined" ? username : userr.username;
     await userr.save();
-    console.log(userr.profilepic);
+    // console.log(user.bio);
+    // console.log(userr.profilepic);
 
     // console.log(profilepic)
 

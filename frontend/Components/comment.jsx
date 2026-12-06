@@ -151,17 +151,21 @@ function Displaycomments({
 
   async function handlecommentlike(commentid) {
     try {
-      let res = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/Blogs/like-comments/${commentid}`,
-        {},
-        {
-          headers: {
-            Authorization: `bearer ${token}`,
+      if (token) {
+        let res = await axios.post(
+          `${import.meta.env.VITE_BACKEND_URL}/Blogs/like-comments/${commentid}`,
+          {},
+          {
+            headers: {
+              Authorization: `bearer ${token}`,
+            },
           },
-        },
-      );
-      dispatch(setcommentlikes({ commentid, userid }));
-      toast.success(res.data.message);
+        );
+        dispatch(setcommentlikes({ commentid, userid }));
+        toast.success(res.data.message);
+      } else {
+        toast.error("please sign in to like comment");
+      }
     } catch (err) {
       // console.log(err)
       toast.error(err.res.data.message);
@@ -178,19 +182,23 @@ function Displaycomments({
 
   async function handlereply(parentcommentid) {
     try {
-      let res = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/Blogs/comment/${parentcommentid}/${blogid}`,
-        { commenttext: reply },
-        {
-          headers: {
-            Authorization: `bearer ${token}`,
+      if (token) {
+        let res = await axios.post(
+          `${import.meta.env.VITE_BACKEND_URL}/Blogs/comment/${parentcommentid}/${blogid}`,
+          { commenttext: reply },
+          {
+            headers: {
+              Authorization: `bearer ${token}`,
+            },
           },
-        },
-      );
-      setactivereply(null);
-      dispatch(changereplies(res.data.newreply));
-      setreply("");
-      toast.success(res.data.message);
+        );
+        setactivereply(null);
+        dispatch(changereplies(res.data.newreply));
+        setreply("");
+        toast.success(res.data.message);
+      } else {
+        toast.error("please sign in to reply");
+      }
     } catch (err) {
       console.log(err.message);
       toast.error(err.res.data.message);
@@ -276,7 +284,7 @@ function Displaycomments({
               <div className="w-10 h-10 shrink-0 rounded-full p-0.5 bg-linear-to-br from-cyan-400 to-blue-600">
                 <img
                   className="w-full h-full rounded-full object-cover bg-zinc-900"
-                  src={`https://api.dicebear.com/10.x/toon-head/svg?backgroundColor=ede2ce&skinColor=d9bd94,c4a377,a8865a,8a6a43,e3cdb0&hairColor=3a2916,4a3018,5c4223,7d6038,a08256&clothesColor=8a6a3c,6d5031,a88b60,5a4227,3a2916&mouthVariant=angry,sad,smile&seed=${encodeURIComponent(comment.user.name)}`}
+                  src={`https://api.dicebear.com/10.x/toon-head/svg?backgroundColor=ede2ce&skinColor=d9bd94,c4a377,a8865a,8a6a43,e3cdb0&hairColor=3a2916,4a3018,5c4223,7d6038,a08256&clothesColor=8a6a3c,6d5031,a88b60,5a4227,3a2916&mouthVariant=angry,sad,smile&seed=${encodeURIComponent(comment?.user?.name)}`}
                   alt={`${comment.user.name}'s avatar`}
                 />
               </div>

@@ -88,9 +88,16 @@ function Profilepage() {
   }
 
   const blogs = user.blogs || [];
+  const currentblogs =
+    location.pathname === `/${username}`
+      ? blogs.filter((blog) => blog.draft !== true)
+      : location.pathname === `/${username}/Saved`
+        ? user.savedblogs || []
+        : location.pathname === `/${username}/Liked`
+          ? user.likedblog || []
+          : blogs.filter((blog) => blog.draft === true);
   const followers = user.followers || [];
   const following = user.following || [];
-
   // console.log(user);
   function renderdifferentcommponent() {
     // console.log("1");
@@ -251,7 +258,7 @@ function Profilepage() {
                       </h2>
                     </Link>
                   ) : null}
-                  {user.showlikedblogs ||loggedinuser.id == user._id ? (
+                  {user.showlikedblogs || loggedinuser.id == user._id ? (
                     <Link to={`/${username}/Liked`}>
                       <h2
                         className={`text-xl md:text-2xl ${location.pathname == `/${username}/Liked` ? "border-b-2" : ""}  font-bold`}
@@ -281,7 +288,7 @@ function Profilepage() {
               </span>
             </div>
 
-            {blogs.length === 0 ? (
+            {currentblogs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-zinc-800 py-20 text-center">
                 <div className="text-5xl mb-4">✍️</div>
 
@@ -292,7 +299,7 @@ function Profilepage() {
                 </p>
               </div>
             ) : (
-              renderdifferentcommponent()
+              <Displayblogs blogs={currentblogs} />
             )}
           </div>
 
